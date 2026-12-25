@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bt0 | Do clutch à linha de chegada</title>
+<meta name="description" content="Lives, jogos, missões e prêmios da comunidade do bt0.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1c26;--paper:#edf3f2;--pool:#007f91;--deep:#00515f;--cap:#ff5426;--optic:#e4ff4f;--line:#b9c9c9;--display:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.5rem,6vw,4.5rem)}
+h3{font-size:1.7rem}
+button,input{font:inherit;color:inherit}
+button,.btn{display:inline-block;border:0;background:var(--ink);color:#fff;padding:.75rem 1.15rem;border-radius:4px;font-weight:700;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{background:var(--deep)}
+button:disabled{background:#cbd6d6;color:#4c5d64;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--cap);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+section{padding:clamp(64px,9vw,112px) 0}
+.intro{max-width:60ch;margin:14px 0 32px}
+
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+nav{display:flex;align-items:center;gap:24px;min-height:62px}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--optic)}
+.logo{font:900 2rem/1 var(--display);margin-right:auto}
+.saldo{background:var(--optic);color:var(--ink);padding:5px 12px;border-radius:4px;font-weight:700;white-space:nowrap}
+
+.hero{background:repeating-linear-gradient(0deg,transparent 0 105px,#ffffff30 105px 111px),var(--pool);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(3.7rem,9vw,7.7rem)}
+.hero p{font-size:1.15rem;max-width:46ch;margin:24px 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hot{background:var(--cap);color:var(--ink)}
+.hot:hover{background:var(--optic)}
+
+.bib{--bib:#fff;background:var(--bib);color:var(--ink);padding:28px;border-radius:6px;transform:rotate(2deg);position:relative;box-shadow:0 18px 35px #00323c70}
+.bib:before,.bib:after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:var(--deep)}
+.bib:before{left:12px}.bib:after{right:12px}
+.bib .top{text-align:center;font-weight:700}
+.number{font:900 clamp(6rem,14vw,10rem)/.95 var(--display);text-align:center;font-variant-numeric:tabular-nums}
+.bib label{font-size:.9rem;font-weight:700}
+.bib input{width:100%;border:0;border-bottom:3px solid var(--ink);background:transparent;padding:6px 0;font:700 1.8rem var(--display)}
+.bib small{display:block;margin-top:12px}
+
+.stream{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--ink);min-height:530px}
+.stream iframe{width:100%;height:100%;border:0;min-height:320px}
+.notice{color:#fff;padding:40px;grid-column:1/-1;align-self:center;text-align:center}
+.notice a{color:var(--optic)}
+.networks{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;font-weight:700}
+
+.games{background:var(--ink);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{background:#263b47}
+.tabs button[aria-pressed=true]{background:var(--optic);color:var(--ink)}
+canvas{display:block;width:100%;background:#24434d;border-radius:6px;touch-action:manipulation}
+.gamebar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.gamebar p{flex:1 1 320px}
+
+.mission{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:22px 0;border-top:2px solid var(--line)}
+.mission strong{font-size:1.15rem}
+.mission p{color:#40545d}
+.gain{font:900 1.8rem var(--display);color:var(--deep)}
+
+.life{background:var(--cap)}
+.videos{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.videos a{text-decoration:none;font-weight:700}
+.videos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:10px}
+.videos .side{display:grid;gap:22px}
+.videos a:hover span{text-decoration:underline}
+.videos .big span{font:900 2.2rem/1 var(--display)}
+
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prize{background:#fff;border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.prize p{flex:1}
+.swatch{width:100%;height:82px;border-radius:4px;display:grid;place-items:center;font:900 3rem var(--display)}
+.soon{margin-top:42px}
+.soon ul{padding:0;list-style:none;margin:18px 0}
+.soon li{border-top:2px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:20px}
+
+footer{background:var(--deep);color:#fff;padding:36px 0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,150%);background:var(--optic);color:var(--ink);padding:14px 20px;border-radius:4px;font-weight:700;transition:transform .25s;z-index:9;width:max-content;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:850px){
+ nav a:not(.logo){display:none}
+ .hero .wrap,.stream,.videos,.prizes{grid-template-columns:1fr}
+ .stream .chat{height:480px}
+ .mission{grid-template-columns:1fr auto;gap:12px}
+ .mission button{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Principal">
+ <a class="logo" href="#inicio">bt0</a>
+ <a href="#live">Ao vivo</a><a href="#jogos">Jogos</a><a href="#missoes">Missões</a><a href="#atleta">Vida de atleta</a><a href="#premios">Prêmios</a>
+ <span class="saldo"><span data-points>0</span> pts</span>
+</nav></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+ <div>
+  <h1>Do clutch à linha de chegada</h1>
+  <p>O capitão do CS virou triatleta. Pegue seu dorsal, acompanhe a live e faça pontos com a comunidade do BT.</p>
+  <div class="actions"><a class="btn hot" href="#jogos">Jogar agora</a><a class="btn" href="#live">Assistir à live</a></div>
+ </div>
+ <div class="bib" id="bib">
+  <div class="top">COMUNIDADE BT0</div>
+  <div class="number" id="number"></div>
+  <label for="name">Seu nick no dorsal</label>
+  <input id="name" maxlength="18" placeholder="Digite seu nick" autocomplete="nickname">
+  <small>Salvo automaticamente neste navegador.</small>
+ </div>
+</div></section>
+
+<section id="live"><div class="wrap">
+ <h2>Cola na live</h2>
+ <p class="intro">Assista e converse no chat sem sair daqui.</p>
+ <div class="stream" id="stream"></div>
+ <div class="networks" id="networks"></div>
+</div></section>
+
+<section class="games" id="jogos"><div class="wrap">
+ <h2>Mira afiada, pulmão em dia</h2>
+ <p class="intro">Dois jogos, um saldo. Você pode ganhar até 500 pontos por dia jogando.</p>
+ <div class="tabs">
+  <button data-game="awp" aria-pressed="true">Mira de AWP</button>
+  <button data-game="tri" aria-pressed="false">Triathlon do BT</button>
+ </div>
+ <canvas id="canvas" width="960" height="540" aria-label="Área do jogo"></canvas>
+ <div class="gamebar">
+  <p id="help" aria-live="polite"></p>
+  <button class="hot" id="play">Começar</button>
+  <button id="share">Copiar resultado para o chat</button>
+ </div>
+</div></section>
+
+<section id="missoes"><div class="wrap">
+ <h2>Treino de hoje</h2>
+ <p class="intro">As missões voltam todos os dias, à meia-noite.</p>
+ <div id="missions"></div>
+</div></section>
+
+<section class="life" id="atleta"><div class="wrap">
+ <h2>A partida mais longa da vida dele</h2>
+ <p class="intro">Nadar, pedalar, correr e voltar para a live. Acompanhe a preparação contada pelo próprio BT.</p>
+ <div class="videos" id="videos"></div>
+</div></section>
+
+<section id="premios"><div class="wrap">
+ <h2>Troque suor por prêmio</h2>
+ <p class="intro">Desbloqueie cores para o seu dorsal com os pontos dos jogos e das missões.</p>
+ <div class="prizes" id="prizes"></div>
+ <div class="soon"><h3>Em breve</h3><ul id="soon"></ul><p>Ideias em preparação. Regras e datas serão anunciadas nos canais oficiais.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">Feito para a comunidade do bt0. Nos vemos na linha de chegada.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDITE AQUI ===== */
+const CONFIG = {
+  twitch: "bt0tv",
+  dailyLimit: 500,
+  networks: [
+    ["Twitch", "https://twitch.tv/bt0tv"],
+    ["YouTube", "https://www.youtube.com/@bt0tv"],
+    ["Instagram", "https://instagram.com/fillipebt"],
+    ["X", "https://x.com/fillipebt"]
+  ],
+  videos: [
+    ["BGrrF97jUEU", "O que fez o BT mudar de vida"],
+    ["NdLdgIXBbPQ", "A bike quebrou no treino de Ironman"],
+    ["jyWsTHEF3zg", "13 km na Chapada dos Veadeiros"]
+  ],
+  skins: [
+    {id:"natacao", name:"Dorsal Natação", cost:300, color:"#69dce3"},
+    {id:"bike", name:"Dorsal Bike", cost:700, color:"#e4ff4f"},
+    {id:"corrida", name:"Dorsal Corrida", cost:1200, color:"#ff8b69"}
+  ],
+  soon: ["Partida de CS com o BT", "Camiseta da comunidade", "Treino coletivo com inscritos"]
+};
+
+/* ===== DADOS ===== */
+const $ = s => document.querySelector(s);
+const KEY = "bt0-comunidade";
+const today = () => new Date().toLocaleDateString("sv-SE");
+let S = {points:0, number:Math.floor(100+Math.random()*9900), name:"", day:today(), earned:0,
+         ready:[], done:[], skins:[], skin:"", best:{awp:0,tri:0}};
+try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+function checkDay(){
+  if(S.day !== today()){ S.day=today(); S.earned=0; S.ready=[]; S.done=[]; }
+}
+let toastTimer;
+function toast(text){
+  $("#toast").textContent=text; $("#toast").classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("#toast").classList.remove("on"),2800);
+}
+const MISSIONS = [
+  {id:"presenca", title:"Marcar presença", text:"Passou por aqui, já conta.", pts:50, free:true},
+  {id:"awp", title:"Acertar 15 alvos", text:"Em uma única rodada da Mira de AWP.", pts:100},
+  {id:"tri", title:"Cruzar a linha de chegada", text:"Complete o Triathlon do BT.", pts:100},
+  {id:"corpo", title:"Mexer o corpo", text:"Caminhada, treino ou futevôlei. Vale a sua palavra.", pts:80, free:true}
+];
+
+/* ===== INTERFACE ===== */
+function render(){
+  checkDay();
+  document.querySelectorAll("[data-points]").forEach(e=>e.textContent=S.points.toLocaleString("pt-BR"));
+  $("#number").textContent=S.number;
+  const skin=CONFIG.skins.find(x=>x.id===S.skin);
+  $("#bib").style.setProperty("--bib",skin?skin.color:"#fff");
+  $("#missions").innerHTML=MISSIONS.map(m=>{
+    const done=S.done.includes(m.id), ready=m.free||S.ready.includes(m.id);
+    return `<div class="mission"><div><strong>${m.title}</strong><p>${m.text}</p></div><span class="gain">+${m.pts}</span>
+      <button data-mission="${m.id}" ${done||!ready?"disabled":""}>${done?"Concluída":ready?"Receber pontos":"Jogue para liberar"}</button></div>`;
+  }).join("");
+  $("#prizes").innerHTML=CONFIG.skins.map(p=>{
+    const own=S.skins.includes(p.id), using=S.skin===p.id;
+    return `<div class="prize"><div class="swatch" style="background:${p.color}">${S.number}</div><h3>${p.name}</h3>
+      <p>${p.cost.toLocaleString("pt-BR")} pontos</p>
+      <button data-skin="${p.id}" ${!own&&S.points<p.cost?"disabled":""}>${using?"Remover":own?"Usar":S.points<p.cost?`Faltam ${p.cost-S.points} pontos`:"Desbloquear"}</button></div>`;
+  }).join("");
+  save();
+}
+$("#name").value=S.name;
+$("#name").addEventListener("input",e=>{S.name=e.target.value;save();});
+$("#networks").innerHTML=CONFIG.networks.map(n=>`<a href="${n[1]}" target="_blank" rel="noopener">${n[0]}</a>`).join("");
+$("#soon").innerHTML=CONFIG.soon.map(x=>`<li><strong>${x}</strong><span>A confirmar</span></li>`).join("");
+const videoCard=(v,c="")=>`<a class="${c}" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt=""><span>${v[1]}</span></a>`;
+$("#videos").innerHTML=videoCard(CONFIG.videos[0],"big")+`<div class="side">${CONFIG.videos.slice(1).map(v=>videoCard(v)).join("")}</div>`;
+
+if(location.hostname){
+  const parent=encodeURIComponent(location.hostname);
+  $("#stream").innerHTML=`<iframe title="Live do bt0" loading="lazy" allowfullscreen src="https://player.twitch.tv/?channel=${CONFIG.twitch}&parent=${parent}&muted=true"></iframe>
+    <iframe class="chat" title="Chat da Twitch" loading="lazy" src="https://www.twitch.tv/embed/${CONFIG.twitch}/chat?parent=${parent}&darkpopout"></iframe>`;
+}else{
+  $("#stream").innerHTML=`<div class="notice"><h3>A live aparece quando o site estiver hospedado</h3><p><a href="https://twitch.tv/${CONFIG.twitch}" target="_blank" rel="noopener">Assistir na Twitch</a></p></div>`;
+}
+
+document.addEventListener("click",e=>{
+  const mission=e.target.closest("[data-mission]"), skin=e.target.closest("[data-skin]"), tab=e.target.closest("[data-game]");
+  if(mission){
+    checkDay();
+    const m=MISSIONS.find(x=>x.id===mission.dataset.mission);
+    if(!S.done.includes(m.id)&&(m.free||S.ready.includes(m.id))){S.done.push(m.id);S.points+=m.pts;toast(`+${m.pts} pontos. Boa!`);}
+    render();
+  }
+  if(skin){
+    const p=CONFIG.skins.find(x=>x.id===skin.dataset.skin);
+    if(!S.skins.includes(p.id)){
+      if(S.points<p.cost)return;
+      S.points-=p.cost;S.skins.push(p.id);S.skin=p.id;toast("Novo dorsal desbloqueado!");
+    }else S.skin=S.skin===p.id?"":p.id;
+    render();
+  }
+  if(tab)selectGame(tab.dataset.game);
+});
+
+/* ===== JOGOS ===== */
+const cv=$("#canvas"), c=cv.getContext("2d"), W=960, H=540;
+let mode="awp", running=false, G={}, last=0, pointer={x:W/2,y:H/2}, lastResult="";
+const HELP={
+  awp:"Clique ou toque nos alvos. O centro vale o dobro. Espere o ferrolho entre um tiro e outro.",
+  tri:"Use ↑ e ↓ ou toque na parte de cima ou de baixo da tela. Desvie dos obstáculos e pegue o gel."
+};
+const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
+const circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill();};
+function text(t,x,y,size=28,color="#fff",align="left"){
+  c.fillStyle=color;c.textAlign=align;c.font=`900 ${size}px "Big Shoulders Display",Impact,sans-serif`;c.fillText(t,x,y);
+}
+function stroke(points,color,width=8){
+  c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.beginPath();
+  points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();
+}
+function cover(title,sub){
+  rect(0,0,W,H,mode==="awp"?"#4c6971":"#007f91");
+  text(title,W/2,250,76,"#fff","center");text(sub,W/2,310,30,"#e4ff4f","center");
+}
+function selectGame(m){
+  mode=m;running=false;
+  document.querySelectorAll("[data-game]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.game===m));
+  $("#help").textContent=HELP[m];$("#play").textContent="Começar";
+  cover(m==="awp"?"MIRA DE AWP":"TRIATHLON DO BT",`Seu recorde: ${S.best[m]}`);
+}
+function start(){
+  G=mode==="awp"?{time:30,score:0,hits:0,shots:0,cool:0,target:null,wait:.4,flash:0}
+    :{dist:0,energy:100,lane:1,y:300,items:[],spawn:1,t:0,hurt:0};
+  running=true;last=performance.now();$("#play").textContent="Recomeçar";$("#help").textContent=HELP[mode];
+  cv.scrollIntoView({block:"center"});
+}
+function finish(score,line,ok){
+  running=false;checkDay();
+  const gain=Math.max(0,Math.min(score,CONFIG.dailyLimit-S.earned));
+  S.points+=gain;S.earned+=gain;S.best[mode]=Math.max(S.best[mode],score);
+  if(ok&&!S.ready.includes(mode))S.ready.push(mode);
+  lastResult=`${line} no site do bt0! Placar: ${score}. Quem passa?`;
+  cover(line.toUpperCase(),`${score} no placar. +${gain} pontos`);
+  $("#help").textContent=gain<score?"Você chegou ao limite de pontos de hoje. Ainda dá para bater seu recorde.":"Cole seu resultado no chat e desafie a galera.";
+  $("#play").textContent="Jogar de novo";render();
+}
+
+function awp(dt){
+  G.time-=dt;G.cool-=dt;G.flash-=dt;
+  if(G.target){G.target.life-=dt;if(G.target.life<=0){G.target=null;G.wait=.25;}}
+  else if((G.wait-=dt)<=0){
+    const r=26+Math.random()*16;
+    G.target={x:80+Math.random()*(W-160),y:150+Math.random()*250,r,life:.95+G.time/45};
+  }
+  rect(0,0,W,H,"#83a3a4");rect(0,120,W,300,"#d1b891");rect(0,420,W,120,"#927b5e");
+  for(let i=0;i<5;i++)rect(i*210+15,115,16,305,"#b49b75");
+  rect(70,355,125,95,"#715333");rect(720,340,150,110,"#715333");
+  stroke([[70,355],[195,450]],"#946e45");stroke([[720,340],[870,450]],"#946e45");
+  if(G.target){
+    const t=G.target;circle(t.x,t.y,t.r,"#ff5426");circle(t.x,t.y,t.r*.72,"#fff");circle(t.x,t.y,t.r*.4,"#ff5426");
+  }
+  const x=pointer.x,y=pointer.y;
+  c.strokeStyle="#0d1c26";c.lineWidth=5;c.beginPath();c.arc(x,y,72,0,7);c.stroke();
+  c.lineWidth=2;c.beginPath();c.moveTo(x-72,y);c.lineTo(x+72,y);c.moveTo(x,y-72);c.lineTo(x,y+72);c.stroke();
+  if(G.flash>0)circle(x,y,9,"#e4ff4f");
+  rect(0,0,W,58,"#0d1c26");text(`TEMPO ${Math.ceil(Math.max(0,G.time))}`,24,40);
+  text(`${G.score} PONTOS`,W/2,40,28,"#e4ff4f","center");text(G.cool>0?"FERROLHO...":"PRONTO",W-24,40,28,"#fff","right");
+  if(G.time<=0)finish(G.score,`${G.hits} alvos na Mira de AWP`,G.hits>=15);
+}
+function shoot(){
+  if(G.cool>0)return;
+  G.cool=.45;G.shots++;G.flash=.1;
+  const t=G.target;
+  if(t){
+    const d=Math.hypot(pointer.x-t.x,pointer.y-t.y);
+    if(d<=t.r){G.hits++;G.score+=d<t.r*.4?10:5;G.target=null;G.wait=.2;}
+  }
+}
+
+const LANES=[180,300,420];
+function athlete(stage,y,t){
+  const x=160,a=Math.sin(t*11)*20,ink="#0d1c26",skin="#e5a77d";
+  if(stage===0){
+    stroke([[x-65,y+8],[x,y+4]],ink,18);stroke([[x,y],[x+25,y-22+a/2],[x+48,y+4]],skin,9);
+    circle(x+17,y-3,15,"#ff5426");stroke([[x-80,y+22],[x-40,y+16],[x,y+23],[x+45,y+17]],"#d9ffff",4);
+  }else if(stage===1){
+    c.strokeStyle=ink;c.lineWidth=5;for(const q of [-34,38]){c.beginPath();c.arc(x+q,y+20,23,0,7);c.stroke();}
+    stroke([[x-34,y+20],[x-10,y-8],[x+26,y-8],[x+38,y+20]],"#ff5426",6);
+    stroke([[x-12,y-20],[x+8+a/4,y+4],[x+a/2,y+24]],skin,8);stroke([[x-12,y-22],[x+18,y-43],[x+32,y-12]],ink,10);circle(x+26,y-55,13,"#e4ff4f");
+  }else{
+    stroke([[x,y-28],[x-3,y]],"#ff5426",17);stroke([[x-3,y],[x+a,y+17],[x+a-7,y+36]],skin,8);
+    stroke([[x-3,y],[x-a,y+17],[x-a-7,y+36]],skin,8);stroke([[x,y-26],[x-a*.8,y-10],[x-a*.4+12,y-17]],skin,7);circle(x+4,y-49,13,ink);
+  }
+}
+function tri(dt){
+  const stage=Math.min(2,Math.floor(G.dist/500)),speed=360+stage*65;
+  G.t+=dt;G.dist+=dt*33;G.energy-=dt*.8;G.hurt-=dt;G.spawn-=dt;
+  G.y+=(LANES[G.lane]-G.y)*Math.min(1,dt*14);
+  if(G.spawn<=0){G.items.push({x:W+40,lane:Math.floor(Math.random()*3),gel:Math.random()<.23});G.spawn=.72-stage*.08;}
+  G.items.forEach(o=>o.x-=speed*dt);
+  G.items=G.items.filter(o=>{
+    if(Math.abs(o.x-160)<43&&Math.abs(LANES[o.lane]-G.y)<48){
+      if(o.gel)G.energy=Math.min(100,G.energy+12);else{G.energy-=25;G.hurt=.25;}
+      return false;
+    }
+    return o.x>-50;
+  });
+  rect(0,0,W,H,["#008ea0","#53656c","#d36345"][stage]);
+  rect(0,58,W,55,["#91d1c5","#a5bd71","#edc98a"][stage]);
+  for(const y of [240,360])for(let x=-(G.t*speed%80);x<W;x+=80)rect(x,y,stage?42:55,5,"#ffffff80");
+  for(const o of G.items){
+    const y=LANES[o.lane];
+    if(o.gel){rect(o.x-13,y-22,26,44,"#e4ff4f");text("G",o.x,y+10,26,"#0d1c26","center");}
+    else if(stage===0){circle(o.x,y,25,"#ff5426");rect(o.x-24,y-5,48,10,"#fff");}
+    else if(stage===1){c.fillStyle="#182329";c.beginPath();c.ellipse(o.x,y+8,36,17,0,0,7);c.fill();}
+    else{rect(o.x-29,y-20,58,12,"#fff");rect(o.x-24,y-8,8,34,"#0d1c26");rect(o.x+16,y-8,8,34,"#0d1c26");}
+  }
+  athlete(stage,G.y,G.t);
+  if(G.hurt>0)rect(0,58,W,H,"#ff542655");
+  rect(0,0,W,58,"#0d1c26");text(["NATAÇÃO","BIKE","CORRIDA"][stage],24,40);
+  text(`${Math.floor(G.dist)} / 1500 M`,W/2,40,28,"#fff","center");
+  rect(W-224,20,200,18,"#41545d");rect(W-224,20,Math.max(0,G.energy)*2,18,G.energy>30?"#e4ff4f":"#ff5426");
+  if(G.dist>=1500)finish(Math.round(100+Math.max(0,G.energy)),"Triathlon concluído",true);
+  else if(G.energy<=0)finish(Math.round(G.dist/20),`Parou aos ${Math.floor(G.dist)} m do Triathlon`,false);
+}
+function loop(now){
+  const dt=Math.min(.04,(now-last)/1000);last=now;
+  if(running)mode==="awp"?awp(Math.max(0,dt)):tri(Math.max(0,dt));
+  requestAnimationFrame(loop);
+}
+function position(e){const r=cv.getBoundingClientRect();pointer={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+const move=d=>{G.lane=Math.max(0,Math.min(2,G.lane+d));};
+cv.addEventListener("pointermove",position);
+cv.addEventListener("pointerdown",e=>{position(e);if(running)mode==="awp"?shoot():move(pointer.y<H/2?-1:1);});
+document.addEventListener("keydown",e=>{
+  if(!running||mode!=="tri"||e.target.matches("input"))return;
+  const d={ArrowUp:-1,w:-1,W:-1,ArrowDown:1,s:1,S:1}[e.key];
+  if(d){e.preventDefault();move(d);}
+});
+$("#play").addEventListener("click",start);
+$("#share").addEventListener("click",async()=>{
+  if(!lastResult)return toast("Termine uma partida primeiro.");
+  try{await navigator.clipboard.writeText(lastResult);toast("Copiado! Agora cola no chat.");}
+  catch(e){prompt("Copie seu resultado:",lastResult);}
+});
+render();selectGame("awp");requestAnimationFrame(loop);
+document.fonts?.ready.then(()=>{if(!running&&!lastResult)selectGame(mode);});
+</script>
+</body>
+</html>
